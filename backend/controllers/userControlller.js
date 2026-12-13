@@ -66,31 +66,26 @@ const login = async (req, res) => {
   try {
     const { email, password, role } = req.body;
 
-    // 1. Check required fields
     if (!email || !password || !role) {
       return res.status(400).json({
         message: "Please fill required fields",
       });
     }
 
-    // 2. Find user by email
     const user = await User.findOne({ email }).select("+password");
 
-    // 3. Check if user exists
     if (!user) {
       return res.status(400).json({
         message: "Invalid email and password",
       });
     }
 
-    // 4. Check if password exists
     if (!user.password) {
       return res.status(400).json({
         message: "User password is missing",
       });
     }
 
-    // 5. Compare passwords
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
@@ -99,17 +94,14 @@ const login = async (req, res) => {
       });
     }
 
-    // 6. Check role
     if (user.role !== role) {
       return res.status(403).json({
         message: `Given role ${role} is not found`,
       });
     }
 
-    // 7. Generate token and save cookie
     const token = await createTokenAndSaveCookies(user._id, res);
 
-    // 8. Send response
     res.status(200).json({
       message: "User logged in successfully",
       user: {
@@ -126,5 +118,14 @@ const login = async (req, res) => {
     });
   }
 };
-
-export { registeration, login };
+const logout = async (req, res) => {
+  try {
+    res.clearCookie("jwt", {
+      httpOnly: true,
+    });
+    res.status(200).json({ message: "User logout successfully" });
+  } catch (error) {
+    return res.status(500).json({ message: "Internal server error" });
+  }
+};
+export { registeration, login, logout };

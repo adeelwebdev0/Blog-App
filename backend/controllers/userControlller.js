@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import User from "../models/userModel.js";
 import { v2 as cloudinary } from "cloudinary";
+import createTokenAndSaveCookies from "../utils/authToken.js";
 const registeration = async (req, res) => {
   if (!req.files || Object.keys(req.files).length === 0) {
     return res.status(400).json({ message: "user photo is required" });
@@ -45,9 +46,12 @@ const registeration = async (req, res) => {
     });
     await newUser.save();
     if (newUser) {
+      const token = await createTokenAndSaveCookies(newUser._id, res);
+      console.log(token);
       return res.status(201).json({
         message: "User created Succesfully",
         newUser,
+        token,
       });
     }
   } catch (error) {
@@ -57,5 +61,70 @@ const registeration = async (req, res) => {
     });
   }
 };
-const login = async (req, res) => {};
+
+const login = async (req, res) => {
+  try {
+    const { email, password, role } = req.body;
+
+    // 1. Check required fields
+    if (!email || !password || !role) {
+      return res.status(400).json({
+        message: "Please fill required fields",
+      });
+    }
+
+    // 2. Find user by email
+    const user = await User.findOne({ email }).select("+password");
+
+    // 3. Check if user exists
+    if (!user) {
+      return res.status(400).json({
+        message: "Invalid email and password",
+      });
+    }
+
+    // 4. Check if password exists
+    if (!user.password) {
+      return res.status(400).json({
+        message: "User password is missing",
+      });
+    }
+
+    // 5. Compare passwords
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(400).json({
+        message: "Invalid email and password",
+      });
+    }
+
+    // 6. Check role
+    if (user.role !== role) {
+      return res.status(403).json({
+        message: `Given role ${role} is not found`,
+      });
+    }
+
+    // 7. Generate token and save cookie
+    const token = await createTokenAndSaveCookies(user._id, res);
+
+    // 8. Send response
+    res.status(200).json({
+      message: "User logged in successfully",
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+      token: token,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
 export { registeration, login };

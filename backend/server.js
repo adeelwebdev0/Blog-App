@@ -2,8 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./configs/db.js";
 import userRoutes from "./routes/user.routes.js";
-import fileupload from "express-fileupload";
-
+import fileUpload from "express-fileupload";
+import { v2 as cloudinary } from "cloudinary";
 dotenv.config();
 
 const app = express();

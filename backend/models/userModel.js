@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import validator from "validator";
+import { required } from "zod/mini";
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
@@ -21,6 +22,16 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     unique: true,
+  },
+  photo: {
+    public_id: {
+      type: String,
+      required: true,
+    },
+    url: {
+      type: String,
+      required: true,
+    },
   },
   education: {
     type: String,

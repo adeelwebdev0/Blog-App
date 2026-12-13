@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 import User from "../models/userModel.js";
 
 const registeration = async (req, res) => {
@@ -10,10 +11,11 @@ const registeration = async (req, res) => {
     if (userExist) {
       return res.status(400).json({ message: "User is already exist" });
     }
+    const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new User({
       name,
       email,
-      password,
+      password: hashedPassword,
       phone,
       education,
       role,
@@ -31,4 +33,5 @@ const registeration = async (req, res) => {
     });
   }
 };
-export { registeration };
+const login = async (req, res) => {};
+export { registeration, login };

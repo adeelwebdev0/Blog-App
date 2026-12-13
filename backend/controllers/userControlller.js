@@ -2,6 +2,16 @@ import bcrypt from "bcryptjs";
 import User from "../models/userModel.js";
 
 const registeration = async (req, res) => {
+  if (!req.files || Obeject.keys(req.files).length === 0) {
+    return res.status(400).json({ message: "user photo is required" });
+  }
+  const { photo } = req.files;
+  const allowedFormats = ["jpeg", "png"];
+  if (!allowedFormats.includes(photo.mimetype)) {
+    return res.status(400).json({
+      message: "Invalid photo format. Only jpeg and png are allowed",
+    });
+  }
   try {
     const { name, email, password, phone, education, role } = req.body;
     if ((!name, !email, !password, !phone, !education, !role)) {

@@ -49,5 +49,5 @@ const userSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
-const Blog = mongoose.model("User", userSchema);
+const Blog = mongoose.model("Blog", userSchema);
 export default User;

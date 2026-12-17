@@ -1,16 +1,11 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema({
-  name: {
+const blogSchema = new mongoose.Schema({
+  title: {
     type: String,
     required: true,
   },
-  email: {
-    type: String,
-    unique: true,
-    required: true,
-    validate: [validator.isEmail, "Please enter a valid email"],
-  },
+
   password: {
     type: String,
     required: true,

@@ -6,18 +6,7 @@ const blogSchema = new mongoose.Schema({
     required: true,
   },
 
-  password: {
-    type: String,
-    required: true,
-    select: false,
-    minlength: 8,
-  },
-  phone: {
-    type: String,
-    required: true,
-    unique: true,
-  },
-  photo: {
+  blogImage: {
     public_id: {
       type: String,
       required: true,
@@ -27,22 +16,28 @@ const blogSchema = new mongoose.Schema({
       required: true,
     },
   },
-  education: {
+  category: {
     type: String,
     required: true,
   },
-  role: {
+  about: {
     type: String,
     required: true,
-    enum: ["user", "admin"],
+    min: [200, "Should contain atleast 200 characters"],
   },
-  token: {
+
+  adminName: {
     type: String,
+    required: true,
   },
-  createdAt: {
-    type: Date,
-    default: Date.now,
+  adminPhoto: {
+    type: String,
+    required: true,
+  },
+  createdBy: {
+    type: mongoose.Schema.ObjectId,
+    ref: "User",
   },
 });
 const Blog = mongoose.model("Blog", userSchema);
-export default User;
+export default Blog;

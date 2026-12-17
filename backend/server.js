@@ -1,14 +1,17 @@
 import express from "express";
-import dotenv from "dotenv";
 import connectDB from "./configs/db.js";
-import userRoutes from "./routes/user.routes.js";
+import dotenv from "dotenv";
 import fileUpload from "express-fileupload";
 import { v2 as cloudinary } from "cloudinary";
-dotenv.config();
+import userRoutes from "./routes/user.routes.js";
+import blogRoutes from "./routes/blog.route.js";
+import cookieParser from "cookie-parser";
+dotenv.config({ path: "./backend/.env" });
 
 const app = express();
 connectDB();
 app.use(express.json());
+app.use(cookieParser());
 app.use(
   fileUpload({
     useTempFiles: true,
@@ -17,6 +20,7 @@ app.use(
 );
 // routing
 app.use("/api/users", userRoutes);
+app.use("/api/blog", blogRoutes);
 
 // Cloudinary configaration
 cloudinary.config({

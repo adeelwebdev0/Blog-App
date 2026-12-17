@@ -23,21 +23,21 @@ const blogSchema = new mongoose.Schema({
   about: {
     type: String,
     required: true,
-    min: [200, "Should contain atleast 200 characters"],
+    minlength: [200, "Should contain atleast 200 characters"],
   },
 
   adminName: {
     type: String,
-    required: true,
+    // required: true,
   },
   adminPhoto: {
     type: String,
-    required: true,
+    // required: true,
   },
   createdBy: {
     type: mongoose.Schema.ObjectId,
     ref: "User",
   },
 });
-const Blog = mongoose.model("Blog", userSchema);
+const Blog = mongoose.model("Blog", blogSchema);
 export default Blog;

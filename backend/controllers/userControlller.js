@@ -47,7 +47,11 @@ const registeration = async (req, res) => {
     await newUser.save();
     if (newUser) {
       const token = await createTokenAndSaveCookies(newUser._id, res);
-      console.log(token);
+      console.log(
+        "REgister:",
+
+        token,
+      );
       return res.status(201).json({
         message: "User created Succesfully",
         newUser,
@@ -101,7 +105,7 @@ const login = async (req, res) => {
     }
 
     const token = await createTokenAndSaveCookies(user._id, res);
-
+    console.log("Login token:", token);
     res.status(200).json({
       message: "User logged in successfully",
       user: {

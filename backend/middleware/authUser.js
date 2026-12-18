@@ -1,5 +1,7 @@
 import User from "../models/userModel.js";
 import jwt from "jsonwebtoken";
+
+// Authentication
 const isAuthenticated = async (req, res, next) => {
   try {
     const token = req.cookies.jwt;
@@ -24,4 +26,15 @@ const isAuthenticated = async (req, res, next) => {
   }
 };
 
-export { isAuthenticated };
+// Authorization
+const isAdmin = (...role) => {
+  return (req, res, next) => {
+    if (!role.includes(req.user.role)) {
+      return res
+        .status(403)
+        .json({ error: `User with given role ${req.user.role} not allowed` });
+    }
+    next();
+  };
+};
+export { isAuthenticated, isAdmin };

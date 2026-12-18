@@ -66,5 +66,23 @@ const createBlog = async (req, res) => {
     console.log(error.message);
   }
 };
+const deleteBlog = async (req, res) => {
+  const { id } = req.params;
+  const blog = await Blog.findById(id);
+  if (!blog) {
+    return res.status(200).json({ message: "Blog delete successfully" });
+  }
+  await blog.deleteOne();
+  res.status(200).json({ message: "Blog delete succesfully" });
+};
+const getAllBlogs = async (req, res) => {
+  const allBlogs = await Blog.find();
+  res.status(200).json(allBlogs);
+};
 
-export { createBlog };
+const getSingleBlog = async(req,res)=>{
+  
+}
+
+
+export { createBlog, deleteBlog, getAllBlogs };

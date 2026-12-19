@@ -1,6 +1,6 @@
 import Blog from "../models/blogModel.js";
 import { v2 as cloudinary } from "cloudinary";
-
+import mongoose from "mongoose";
 const createBlog = async (req, res) => {
   if (!req.files || Object.keys(req.files).length === 0) {
     return res.status(400).json({ message: "user photo is required" });
@@ -25,9 +25,9 @@ const createBlog = async (req, res) => {
         .json({ message: "title & category and about are required" });
     }
 
-    const adminName = req?.user?.name;
-    const adminPhoto = req?.user?.photo;
-    const createdBy = req?.user?._id;
+    const adminName = req.user.name;
+    const adminPhoto = req.user.photo;
+    const createdBy = req.user._id;
     // const role = req.user.role;
 
     const cloudinaryResponse = await cloudinary.uploader.upload(
@@ -80,9 +80,39 @@ const getAllBlogs = async (req, res) => {
   res.status(200).json(allBlogs);
 };
 
-const getSingleBlog = async(req,res)=>{
-  
-}
+const getSingleBlog = async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: "Invalid blog id" });
+  }
+  const blog = await Blog.findById(id);
+  if (!blog) {
+    return res.status(400).json({ message: "Blog not found" });
+  }
+  res.status(404).json({ blog });
+};
+const myBlog = async (req, res) => {
+  const createdBy = req.user._id;
+  const myBlogs = await Blog.find({ createdBy });
+  res.status(200).json(myBlogs);
+};
+const updateBlog = async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res.status(400).json({ message: "invalid Blog id" });
+  }
+  const updatedBlog = await Blog.findByIdAndUpdate(id, req.body, { new: true });
+  if (!updateBlog) {
+    return res.status(404).json({ message: "Blog not found" });
+  }
+  res.status(200).json(updatedBlog);
+};
 
-
-export { createBlog, deleteBlog, getAllBlogs };
+export {
+  createBlog,
+  deleteBlog,
+  getAllBlogs,
+  getSingleBlog,
+  myBlog,
+  updateBlog,
+};

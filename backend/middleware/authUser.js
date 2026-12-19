@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 const isAuthenticated = async (req, res, next) => {
   try {
     const token = req.cookies.jwt;
-    console.log("Middleware:", token);
+    // console.log("Middleware:", token);
     if (!token) {
       res.status(401).json({
         error: "User not athenticated",

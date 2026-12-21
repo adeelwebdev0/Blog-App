@@ -6,8 +6,8 @@ const createTokenAndSaveCookies = async (userId, res) => {
   });
   res.cookie("jwt", token, {
     httpOnly: true,
-    secure: true,
-    sameSite: "strict",
+    secure: false,
+    sameSite: "lax",
   });
   await User.findByIdAndUpdate(userId, { token });
   return token;

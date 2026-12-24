@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useAuth } from "../context/AuthProvider";
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import Sidebar from "../dashboard/Sidebar";
 import MyProfile from "../dashboard/MyProfile";
 import MyBlogs from "../dashboard/MyBlogs";
@@ -7,10 +7,14 @@ import CreateBlog from "../dashboard/CreateBlog";
 import UpdateBlog from "../dashboard/UpdateBlog";
 import { Navigate } from "react-router-dom";
 function Dashboard() {
-  const { profile, isAuthenticated } = useAuth();
+  const { profile, isAuthenticated, authLoading } = useAuth();
   const [component, setComponent] = useState("My Blogs");
   console.log(profile);
   console.log(isAuthenticated);
+
+  if (authLoading) {
+    return <div className="p-10 text-center">Loading...</div>;
+  }
 
   if (!isAuthenticated) {
     return <Navigate to={"/"} />;

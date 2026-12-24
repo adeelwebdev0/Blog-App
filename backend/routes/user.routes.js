@@ -7,7 +7,6 @@ import {
   getAdmins,
 } from "../controllers/userControlller.js";
 import { isAuthenticated } from "../middleware/authUser.js";
-import { getParsedType } from "zod/v3";
 const router = express.Router();
 router.post("/Register", registeration);
 router.post("/Login", login);

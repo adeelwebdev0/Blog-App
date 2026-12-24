@@ -1,4 +1,3 @@
-import React from "react";
 import Navbar from "../src/components/Navbar";
 import Home from "../src/components/Home";
 import Footer from "../src/components/Footer";
@@ -10,7 +9,6 @@ import Login from "../src/pages/Login";
 import Register from "../src/pages/Register";
 import Dashboard from "../src/pages/Dashboard";
 import Creators from "./pages/Creators";
-import { useAuth } from "./context/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import UpdateBlog from "./dashboard/UpdateBlog";
 import Detail from "./pages/Detail";
@@ -20,10 +18,7 @@ function App() {
   const hideNavbarFooter = ["/dashboard", "/login", "/register"].includes(
     location.pathname,
   );
-  const { blogs, isAuthenticated } = useAuth();
-  let token = localStorage.getItem("jwt"); // Retrieve the token directly from the localStorage to maininting the routes protect (Go to login.jsx)
-  console.log(blogs);
-  console.log(isAuthenticated); // it is not using because every page refresh it was redirected to /login
+  const token = localStorage.getItem("jwt"); // Retrieve the token directly from the localStorage to maintain protected routes
 
   return (
     <div>

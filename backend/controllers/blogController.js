@@ -26,7 +26,7 @@ const createBlog = async (req, res) => {
     }
 
     const adminName = req.user.name;
-    const adminPhoto = req.user.photo;
+    const adminPhoto = req.user.photo?.url || "";
     const createdBy = req.user._id;
     // const role = req.user.role;
 
@@ -87,9 +87,9 @@ const getSingleBlog = async (req, res) => {
   }
   const blog = await Blog.findById(id);
   if (!blog) {
-    return res.status(400).json({ message: "Blog not found" });
+    return res.status(404).json({ message: "Blog not found" });
   }
-  res.status(404).json({ blog });
+  res.status(200).json(blog);
 };
 const myBlog = async (req, res) => {
   const createdBy = req.user._id;
@@ -102,7 +102,7 @@ const updateBlog = async (req, res) => {
     return res.status(400).json({ message: "invalid Blog id" });
   }
   const updatedBlog = await Blog.findByIdAndUpdate(id, req.body, { new: true });
-  if (!updateBlog) {
+  if (!updatedBlog) {
     return res.status(404).json({ message: "Blog not found" });
   }
   res.status(200).json(updatedBlog);

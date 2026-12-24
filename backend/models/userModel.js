@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 import validator from "validator";
-import { required } from "zod/mini";
 const userSchema = new mongoose.Schema({
   name: {
     type: String,

@@ -1,6 +1,5 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 function Detail() {
@@ -11,7 +10,7 @@ function Detail() {
     const fetchblogs = async () => {
       try {
         const { data } = await axios.get(
-          `http://localhost:4001/api/blogs/single-blog/${id}`,
+          `http://localhost:5000/api/blog/single-blog/${id}`,
 
           {
             withCredentials: true,
@@ -39,7 +38,7 @@ function Detail() {
             <h1 className="text-4xl font-bold mb-6">{blogs?.title}</h1>
             <div className="flex items-center mb-6">
               <img
-                src={blogs?.adminPhoto}
+                src={blogs?.adminPhoto?.url || blogs?.adminPhoto}
                 alt="author_avatar"
                 className="w-12 h-12 rounded-full mr-4"
               />

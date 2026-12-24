@@ -1,5 +1,4 @@
-import React from "react";
-import { useAuth } from "../context/AuthProvider";
+import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -56,7 +55,7 @@ function Trending() {
                     </h1>
                     <div className="flex items-center">
                       <img
-                        src={element.adminPhoto}
+                        src={element.adminPhoto?.url || element.adminPhoto}
                         alt="author_avatar"
                         className="w-10 h-10 rounded-full"
                       />

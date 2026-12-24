@@ -18,7 +18,7 @@ const registeration = async (req, res) => {
   }
   try {
     const { name, email, password, phone, education, role } = req.body;
-    if ((!name, !email, !password, !phone, !education, !role, !photo)) {
+    if (!name || !email || !password || !phone || !education || !role || !photo) {
       return res.status(400).json({ message: "All field are required" });
     }
     const userExist = await User.findOne({ email });
@@ -134,10 +134,10 @@ const logout = async (req, res) => {
 };
 const getMyProfile = async (req, res) => {
   const user = await req.user;
-  res.status(200).json(user);
+  res.status(200).json({ user });
 };
 const getAdmins = async (req, res) => {
   const admins = await User.find({ role: "admin" });
-  res.status(200).json(admins);
+  res.status(200).json({ admins });
 };
 export { registeration, login, logout, getMyProfile, getAdmins };

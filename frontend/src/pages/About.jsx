@@ -1,5 +1,4 @@
-import React from "react";
-import { useAuth } from "../context/AuthProvider";
+import { useAuth } from "../context/AuthContext";
 
 function About() {
   const { profile } = useAuth();

@@ -1,4 +1,3 @@
-import React from "react";
 import { FaEnvelope, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import axios from "axios";
@@ -8,7 +7,6 @@ function Contact() {
   const {
     register,
     handleSubmit,
-    watch,
     formState: { errors },
   } = useForm();
 
@@ -22,7 +20,7 @@ function Contact() {
     try {
       await axios.post("https://api.web3forms.com/submit", userInfo);
       toast.success("Message sent successfully");
-    } catch (error) {
+    } catch {
       toast.error("An error occurred");
     }
   };

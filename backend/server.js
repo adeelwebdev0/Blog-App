@@ -7,6 +7,7 @@ import userRoutes from "./routes/user.routes.js";
 import blogRoutes from "./routes/blog.route.js";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import os from "os";
 dotenv.config({ path: "./backend/.env" });
 
 const app = express();
@@ -15,7 +16,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: process.env.FRONTEND_URL?.trim(),
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
   }),
@@ -23,7 +24,7 @@ app.use(
 app.use(
   fileUpload({
     useTempFiles: true,
-    tempFileDir: "/tmp/",
+    tempFileDir: os.tmpdir(),
   }),
 );
 // routing
